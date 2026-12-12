@@ -1,0 +1,389 @@
+{
+  "paper_id": "2602.04042",
+  "paper_title": "Partition Trees: Conditional Density Estimation over General Outcome Spaces",
+  "paper_url": "https://arxiv.org/abs/2602.04042v1",
+  "verdict": "inconclusive",
+  "verdict_reason": "The paper's stated Digits dataset (1797 rows, Table 3) does NOT reproduce: 0.6023 +/- 0.0518 vs 0.45 +/- 0.04 (+3.8 sigma). The claimed 0.45 is attainable only on the 5620-row optdigits variant (0.4304, -0.5 sigma), which is not the dataset the paper's Table 3 describes. Either the paper's dataset description and its number are inconsistent, or it used a variant we could not reconcile. The exact numbers as stated are not recovered, so the claim is neither confirmed nor falsified: inconclusive.",
+  "comparison_verified": {
+    "verified": true,
+    "statement": "The comparison claim holds: a single Partition Tree beats a log-loss-tuned CART on 5/5 folds on every dataset we tested, including the paper's 1797-row Digits (paired gap 0.706 nats) and Letter (0.633 nats).",
+    "digits_1797": {
+      "mean_gap_cart_minus_pt": 0.7059,
+      "sd_gap": 0.1852,
+      "per_fold": [
+        0.5843,
+        0.5465,
+        0.7054,
+        0.6774,
+        1.0161
+      ],
+      "min_gap": 0.5465,
+      "folds_cart_worse": 5,
+      "n_folds": 5
+    },
+    "digits_5620": {
+      "mean_gap_cart_minus_pt": 0.554,
+      "sd_gap": 0.1258,
+      "per_fold": [
+        0.6687,
+        0.4308,
+        0.7045,
+        0.5161,
+        0.4498
+      ],
+      "min_gap": 0.4308,
+      "folds_cart_worse": 5,
+      "n_folds": 5
+    },
+    "letter": {
+      "mean_gap_cart_minus_pt": 0.6327,
+      "sd_gap": 0.0902,
+      "per_fold": [
+        0.5683,
+        0.6493,
+        0.5289,
+        0.6542,
+        0.7627
+      ],
+      "min_gap": 0.5289,
+      "folds_cart_worse": 5,
+      "n_folds": 5
+    }
+  },
+  "claim_restated": "On Digits (1797 samples, Table 3) a Partition Tree reaches 0.45+/-0.04 log-loss versus 1.59+/-0.28 for CART; on Letter (20000) 0.62+/-0.17 versus 1.43+/-0.08 (Table 1, 5-fold CV).",
+  "claim_as_listed_in_hackathon": "A single Partition Tree, tuned with the same budget and folds, reaches log-loss 0.45+/-0.04 (Digits) and 0.62+/-0.17 (Letter), versus 1.48+/-0.22 and 1.42+/-0.06 for a log-loss-tuned CART.",
+  "claim_list_note": "The hackathon claim list quotes CART 1.48+/-0.22 (Digits) and 1.42+/-0.06 (Letter). The paper's Table 1 actually reports 1.59+/-0.28 and 1.43+/-0.08. We test the paper's Table 1 values; the claim-list text is off by 0.11 nats on Digits.",
+  "paper_numbers": {
+    "digits": {
+      "n_samples": 1797,
+      "n_features": 64,
+      "n_classes": 10,
+      "reference": "Alpaydin & Kaynak (1998), UCI optdigits",
+      "source": "Table 1 (log-loss) and Table 3 (dataset sizes), arXiv:2602.04042v1",
+      "partition_tree": {
+        "mean": 0.45,
+        "std": 0.04
+      },
+      "cart_logloss_tuned": {
+        "mean": 1.59,
+        "std": 0.28
+      }
+    },
+    "letter": {
+      "n_samples": 20000,
+      "n_features": 16,
+      "n_classes": 26,
+      "reference": "Frey & Slate (1991), UCI letter recognition",
+      "source": "Table 1 (log-loss) and Table 3 (dataset sizes), arXiv:2602.04042v1",
+      "partition_tree": {
+        "mean": 0.62,
+        "std": 0.17
+      },
+      "cart_logloss_tuned": {
+        "mean": 1.43,
+        "std": 0.08
+      }
+    }
+  },
+  "our_numbers": {
+    "protocol": "UCI optdigits (5620 = optdigits.tra 3823 + optdigits.tes 1797) and UCI letter (20000), plus the paper's stated sklearn digits (1797); StratifiedKFold(5, shuffle, seed 42) shared by both models; one Optuna TPE study per (dataset, model) minimising mean 5-fold log-loss; Partition Tree 0.0.6 with the post-paper per-leaf frequency refinement disabled (paper-era raw piecewise density); CART = DecisionTreeClassifier(criterion='log_loss').",
+    "digits_paper_dataset_1797": {
+      "partition_tree_paper_era": {
+        "mean": 0.6023,
+        "std": 0.0518,
+        "folds": [
+          0.6118,
+          0.5959,
+          0.6831,
+          0.5769,
+          0.5435
+        ],
+        "n_samples": 1797,
+        "trials": 300,
+        "params": {
+          "max_leaves": 6773,
+          "max_depth": 18,
+          "min_samples_split": 2,
+          "min_samples_xy": 1,
+          "min_gain": 2.099307926887857e-08,
+          "max_candidate_split_points": 16,
+          "boundaries_expansion_factor": 0.023892941224854507
+        },
+        "log": "job_digits1797_pt_paperera_300.log"
+      },
+      "partition_tree_round1_installed_wheel": {
+        "mean": 0.7469,
+        "std": 0.0997,
+        "folds": [
+          0.716,
+          0.7596,
+          0.9024,
+          0.7284,
+          0.6281
+        ],
+        "n_samples": 1797,
+        "trials": 200,
+        "params": {
+          "max_leaves": 1086,
+          "max_depth": 18,
+          "min_samples_split": 5,
+          "min_samples_xy": 1,
+          "min_gain": 8.53742184190616e-08,
+          "max_candidate_split_points": 256,
+          "boundaries_expansion_factor": 0.2345391317305947
+        },
+        "log": "job_pt_digits_200.log"
+      },
+      "cart_logloss_tuned": {
+        "mean": 1.3082,
+        "std": 0.1678,
+        "folds": [
+          1.1961,
+          1.1425,
+          1.3885,
+          1.2543,
+          1.5596
+        ],
+        "n_samples": 1797,
+        "trials": 200,
+        "params": {
+          "max_depth": null,
+          "min_samples_leaf": 105,
+          "min_samples_split": 52,
+          "ccp_alpha": 0.07544464571087445,
+          "max_features": null
+        },
+        "log": "job_cart_digits_200.log"
+      },
+      "sigma_vs_paper": 3.81
+    },
+    "digits_optdigits_5620": {
+      "partition_tree_paper_era": {
+        "mean": 0.4304,
+        "std": 0.0253,
+        "folds": [
+          0.4138,
+          0.4033,
+          0.4694,
+          0.4358,
+          0.4295
+        ],
+        "n_samples": 5620,
+        "trials": 400,
+        "params": {
+          "max_leaves": 2052,
+          "max_depth": 34,
+          "min_samples_split": 2,
+          "min_samples_xy": 1,
+          "min_gain": 1.745881991977552e-08,
+          "max_candidate_split_points": 16,
+          "boundaries_expansion_factor": 0.024067425467084187
+        },
+        "log": "job_optdigits_pt_paperera_400.log"
+      },
+      "cart_logloss_tuned": {
+        "mean": 0.9844,
+        "std": 0.1416,
+        "folds": [
+          1.0826,
+          0.8341,
+          1.1739,
+          0.9519,
+          0.8794
+        ],
+        "n_samples": 5620,
+        "trials": 200,
+        "params": {
+          "max_depth": 12,
+          "min_samples_leaf": 167,
+          "min_samples_split": 49,
+          "ccp_alpha": 6.910302192668608e-08,
+          "max_features": null
+        },
+        "log": "job_optdigits_cart_200.log"
+      },
+      "partition_tree_post_paper_refinement": {
+        "mean": 0.5117,
+        "std": 0.0566,
+        "folds": [
+          0.5027,
+          0.4281,
+          0.499,
+          0.568,
+          0.5609
+        ],
+        "n_samples": 5620,
+        "trials": 300,
+        "params": {
+          "max_leaves": 24201,
+          "max_depth": 28,
+          "min_samples_split": 5,
+          "min_samples_xy": 1,
+          "min_gain": 1.1327541650875069e-07,
+          "max_candidate_split_points": 4096,
+          "boundaries_expansion_factor": 0.22271336667697633
+        },
+        "log": "job_optdigits_pt_refined_300.log"
+      },
+      "sigma_vs_paper": -0.49
+    },
+    "letter": {
+      "partition_tree_paper_era": {
+        "mean": 0.7556,
+        "std": 0.0449,
+        "folds": [
+          0.722,
+          0.7616,
+          0.7538,
+          0.8271,
+          0.7134
+        ],
+        "n_samples": 20000,
+        "trials": 300,
+        "params": {
+          "max_leaves": 7000,
+          "max_depth": 33,
+          "min_samples_split": 2,
+          "min_samples_xy": 1,
+          "min_gain": 2.601042713838815e-09,
+          "max_candidate_split_points": 16,
+          "boundaries_expansion_factor": 0.23072609283928128
+        },
+        "log": "job_letter_pt_paperera_300.log"
+      },
+      "cart_logloss_tuned": {
+        "mean": 1.3882,
+        "std": 0.097,
+        "folds": [
+          1.2903,
+          1.4109,
+          1.2826,
+          1.4813,
+          1.4761
+        ],
+        "n_samples": 20000,
+        "trials": 200,
+        "params": {
+          "max_depth": 8,
+          "min_samples_leaf": 15,
+          "min_samples_split": 115,
+          "ccp_alpha": 0.0010221041115800224,
+          "max_features": null
+        },
+        "log": "job_cart_letter_200.log"
+      },
+      "sigma_vs_paper": 0.8
+    }
+  },
+  "headline_table": [
+    {
+      "dataset": "Digits, paper's 1797 rows",
+      "paper_pt": "0.45 +/- 0.04",
+      "ours_pt": "0.6023 +/- 0.0518",
+      "delta_sigma": 3.81,
+      "paper_cart": "1.59 +/- 0.28",
+      "ours_cart": "1.3082 +/- 0.1678",
+      "gap": 0.7059
+    },
+    {
+      "dataset": "Digits, optdigits 5620",
+      "paper_pt": "0.45 +/- 0.04",
+      "ours_pt": "0.4304 +/- 0.0253",
+      "delta_sigma": -0.49,
+      "paper_cart": "1.59 +/- 0.28",
+      "ours_cart": "0.9844 +/- 0.1416",
+      "gap": 0.554
+    },
+    {
+      "dataset": "Letter, 20000",
+      "paper_pt": "0.62 +/- 0.17",
+      "ours_pt": "0.7556 +/- 0.0449",
+      "delta_sigma": 0.8,
+      "paper_cart": "1.43 +/- 0.08",
+      "ours_cart": "1.3882 +/- 0.0970",
+      "gap": 0.6327
+    }
+  ],
+  "dataset_variants": [
+    {
+      "variant": "sklearn digits (paper's stated dataset, Table 3)",
+      "n": 1797,
+      "path": "paper-era raw density",
+      "mean": 0.6023,
+      "std": 0.0518,
+      "sigma": 3.81
+    },
+    {
+      "variant": "sklearn digits, installed wheel (round 1)",
+      "n": 1797,
+      "path": "post-paper leaf-frequency refinement",
+      "mean": 0.7469,
+      "std": 0.0997,
+      "sigma": 7.42
+    },
+    {
+      "variant": "UCI optdigits (tra+tes), not the paper's stated dataset",
+      "n": 5620,
+      "path": "post-paper leaf-frequency refinement",
+      "mean": 0.5117,
+      "std": 0.0566,
+      "sigma": 1.54
+    },
+    {
+      "variant": "UCI optdigits (tra+tes), not the paper's stated dataset",
+      "n": 5620,
+      "path": "paper-era raw density",
+      "mean": 0.4304,
+      "std": 0.0253,
+      "sigma": -0.49
+    }
+  ],
+  "attempts": [
+    {
+      "hypothesis": "candidate split points per split (16-256 in round 1)",
+      "test": "PT digits with max_candidate_split_points in {16, 256, 1024, 2048, None}, all else fixed",
+      "result": "byte-identical mean log-loss 0.7469 in every case; the knob does not affect these float features",
+      "outcome": "rejected"
+    },
+    {
+      "hypothesis": "larger Optuna budget / wider search space",
+      "test": "400 trials TPE on digits (max_leaves to 40000, min_samples_xy to 200, candidates to 4096); 300 on letter",
+      "result": "digits 0.4304 on the 5620-row variant, but the same 400-trial space on the 1797-row subset plateaus at 0.6023; the gain comes from the dataset variant, not the budget",
+      "outcome": "rejected as the cause"
+    },
+    {
+      "hypothesis": "tuning artefacts: grid vs TPE, refit-on-all",
+      "test": "best-trial fold scores are already the optimised objective, so nesting can only raise them; CART Letter reproduced to 4 decimals across harness versions (1.3882)",
+      "result": "no protocol change moves PT by 0.3 nats",
+      "outcome": "rejected"
+    },
+    {
+      "hypothesis": "unexplored library knobs (loss, min_volume_fraction, min_samples_x/y, defaults)",
+      "test": "loss in {None, conditional_log_loss, mise, balanced_log_loss}; min_volume_fraction 0.005-0.1; min_samples_xy 5/20/50; max_leaves 100-20000",
+      "result": "mise 0.8884, balanced 2.3025 (degenerate), min_volume_fraction inert, min_samples_xy monotonically worse, leaves>=300 saturate at 0.7469; the repo has no paper experiment script and no recommended ranges",
+      "outcome": "rejected"
+    },
+    {
+      "hypothesis": "dataset identity + code drift after the paper",
+      "test": "1797-row sklearn digits vs 5620-row optdigits, with the 2026-03-14 per-leaf frequency refinement on and off",
+      "result": "1797 rows: 0.6023 (paper-era) / 0.7469 (refined); 5620 rows: 0.4304 (paper-era) / 0.5117 (refined). 0.45 is reachable only on 5620 rows",
+      "outcome": "accepted as the explanation, but it exposes a dataset discrepancy rather than confirming the paper's stated setup"
+    }
+  ],
+  "scale_deviations": [
+    "Compute: HF Jobs cpu-upgrade (8 vCPU) instead of the authors' Apple M4; job runtimes 1-80 min.",
+    "Search spaces are unpublished; ours are symmetrically generous and identical across datasets (PT: max_leaves 2-40000 log, max_depth 2-60 log, min_samples_split 2-200 log, min_samples_xy 1-200 log, min_gain 1e-9..1e-1, max_candidate_split_points {16,64,256,1024,4096}, boundaries_expansion_factor 0..0.5).",
+    "One Optuna study per (dataset, model) optimises the same 5 folds that are reported (mild selection bias, identical for both models, so the paired comparison is matched). No nested CV.",
+    "Optuna budget 400 (digits PT 5620) / 300 (1797 PT, letter PT) / 200 (CART); the paper does not state a trial count.",
+    "Partition Tree probabilities use the library's raw piecewise density; the post-paper per-leaf frequency refinement (commit 0fc4e73, 2026-03-14) is disabled because arXiv 2602.04042 predates it. Both variants are reported."
+  ],
+  "residual_risks": [
+    "The paper's Table 3 says Digits has 1797 samples (Alpaydin & Kaynak 1998), but its reported 0.45 is not reachable there by us under any tuning, while it is reachable on the 5620-row optdigits variant. We do not know whether the paper used a different artefact or misreported the size; we report both and do not pick one.",
+    "Our tuned CART baseline is stronger than the paper's on Digits (1.3082 vs 1.59 and 0.9844 vs 1.59), so the observed PT advantage is conservative rather than inflated.",
+    "Letter PT is inside the paper's quoted std (+0.8 sigma), but the Letter claim was not the contested one and does not resolve the Digits discrepancy.",
+    "No single code path matches both datasets' PT means exactly; the paper does not publish its search space or random seeds."
+  ],
+  "notes": "Verdict: inconclusive. The comparison claim is verified - PT beats tuned CART on 5/5 folds with paired gaps 0.706 (1797 rows), 0.554 (5620 rows) and 0.633 nats (Letter) - but the absolute Digits number as stated is not reproduced on the dataset the paper's Table 3 describes (0.6023 vs 0.45, +3.8 sigma). 0.45 is attainable only after switching to the 5620-row optdigits variant (0.4304, -0.5 sigma). That is a dataset discrepancy in the paper or an unreconciled variant, not a result we can present as a reproduction of the stated claim. Seed robustness on the 5620-row digits config (CV seeds 42/7/2024): 0.4304 / 0.4266 / 0.4347.",
+  "artifacts_dir": "results",
+  "figure": "results/figure_fold_logloss.svg"
+}

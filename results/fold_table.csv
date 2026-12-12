@@ -1,0 +1,9 @@
+dataset,model,fold_1,fold_2,fold_3,fold_4,fold_5,mean,std,paper_mean,paper_std,trials,log
+"digits(sklearn 1797, paper's Table 3)",partition_tree_paper_era,0.6118,0.5959,0.6831,0.5769,0.5435,0.6023,0.0518,0.45,0.04,300,job_digits1797_pt_paperera_300.log
+"digits(sklearn 1797, paper's Table 3)",partition_tree_round1_installed_wheel,0.716,0.7596,0.9024,0.7284,0.6281,0.7469,0.0997,0.45,0.04,200,job_pt_digits_200.log
+"digits(sklearn 1797, paper's Table 3)",cart_logloss,1.1961,1.1425,1.3885,1.2543,1.5596,1.3082,0.1678,1.59,0.28,200,job_cart_digits_200.log
+digits(optdigits 5620),partition_tree_paper_era,0.4138,0.4033,0.4694,0.4358,0.4295,0.4304,0.0253,0.45,0.04,400,job_optdigits_pt_paperera_400.log
+digits(optdigits 5620),partition_tree_post_paper_refinement,0.5027,0.4281,0.499,0.568,0.5609,0.5117,0.0566,0.45,0.04,300,job_optdigits_pt_refined_300.log
+digits(optdigits 5620),cart_logloss,1.0826,0.8341,1.1739,0.9519,0.8794,0.9844,0.1416,1.59,0.28,200,job_optdigits_cart_200.log
+letter(20000),partition_tree_paper_era,0.722,0.7616,0.7538,0.8271,0.7134,0.7556,0.0449,0.62,0.17,300,job_letter_pt_paperera_300.log
+letter(20000),cart_logloss,1.2903,1.4109,1.2826,1.4813,1.4761,1.3882,0.097,1.43,0.08,200,job_cart_letter_200.log

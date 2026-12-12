@@ -1,0 +1,9 @@
+{
+  "claim_id": "2602.04042/table-1",
+  "reported": 0.45,
+  "measured": 0.6023,
+  "tolerance": 0.04,
+  "entrypoint": "run_all.py",
+  "hardware": "HF Jobs cpu-upgrade (8 vCPU)",
+  "runtime_min": 150
+}
